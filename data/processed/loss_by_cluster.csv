@@ -1,0 +1,7 @@
+Cluster_ID,Cluster_Name,Is_High_Loss_Cluster,Trip_Count,Avg_Loss_Pct,Avg_Risk_Score,Avg_Temp_C,Avg_Degree_Hours,Avg_Shelf_Life_Used_Pct,Total_Quantity_KG,Total_Lost_KG,Total_Lost_Value_INR
+2,C2: High-Loss (Tomato / Lower-Thermal-Stress / Short-Haul),True,1797,25.79,70.08,24.03,135.93,9.62,14117012.0,3630298.38,68971237.36
+5,C5: High-Loss (Mango / Thermal-Exposed / Long-Haul / Low-Reefer),True,1823,23.62,70.22,24.2,169.35,12.18,13983101.0,3309242.99,114657211.72
+3,C3: Moderate-Loss (Onion / Thermal-Exposed / Short-Haul),False,1677,17.75,59.12,21.53,256.82,3.01,13113669.0,2327420.2,60646759.14
+0,C0: Moderate-Loss (Banana / Lower-Thermal-Stress / Short-Haul),False,2243,17.09,51.6,23.31,53.47,3.45,17366039.0,2943826.78,81835188.26
+4,C4: Moderate-Loss (Other / Lower-Thermal-Stress / Long-Haul / Low-Reefer),False,1103,14.32,61.1,23.97,154.63,11.28,8555805.0,1231012.81,25608985.48
+1,C1: Low-Loss (Potato / Thermal-Exposed / Long-Haul / Low-Reefer),False,1357,11.71,57.78,23.37,203.77,5.39,10524890.0,1233397.52,20981430.47

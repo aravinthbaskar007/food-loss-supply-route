@@ -1,0 +1,99 @@
+{
+  "min_support": 0.04,
+  "min_confidence": 0.35,
+  "total_transactions": 10000,
+  "total_frequent_itemsets": 548,
+  "total_rules_before_filter": 859,
+  "high_loss_rules_count": 119,
+  "filter_criteria": "consequent == ['loss=high'] AND lift > 1.0",
+  "provenance_warning": "Notice: FP-Growth association rules show co-occurrence, not causation. Patterns mined from synthetic records partly reflect the synthetic data generator rules and must not be presented as independent real-world discoveries.",
+  "als_status": {
+    "als_executed": false,
+    "reason": "ALS collaborative filtering was NOT executed because no real operator-action rating/outcome history file exists (expected real operator actions in data/interventions/operator_action_history.csv). Running ALS on synthetic trips without real operator feedback would fabricate action preferences."
+  },
+  "top_rules": [
+    {
+      "antecedent_str": "commodity=tomato + storage=open + temp=high",
+      "consequent_str": "loss=high",
+      "support": 0.0512,
+      "confidence": 0.9961,
+      "lift": 2.2205,
+      "provenance_note": "Notice: FP-Growth association rules show co-occurrence, not causation. Patterns mined from synthetic records partly reflect the synthetic data generator rules and must not be presented as independent real-world discoveries."
+    },
+    {
+      "antecedent_str": "commodity=tomato + storage=open",
+      "consequent_str": "loss=high",
+      "support": 0.052,
+      "confidence": 0.9905,
+      "lift": 2.2079,
+      "provenance_note": "Notice: FP-Growth association rules show co-occurrence, not causation. Patterns mined from synthetic records partly reflect the synthetic data generator rules and must not be presented as independent real-world discoveries."
+    },
+    {
+      "antecedent_str": "commodity=tomato + duration=long + temp=high",
+      "consequent_str": "loss=high",
+      "support": 0.0469,
+      "confidence": 0.9591,
+      "lift": 2.138,
+      "provenance_note": "Notice: FP-Growth association rules show co-occurrence, not causation. Patterns mined from synthetic records partly reflect the synthetic data generator rules and must not be presented as independent real-world discoveries."
+    },
+    {
+      "antecedent_str": "commodity=tomato + duration=long + distance=long + temp=high",
+      "consequent_str": "loss=high",
+      "support": 0.0467,
+      "confidence": 0.9589,
+      "lift": 2.1376,
+      "provenance_note": "Notice: FP-Growth association rules show co-occurrence, not causation. Patterns mined from synthetic records partly reflect the synthetic data generator rules and must not be presented as independent real-world discoveries."
+    },
+    {
+      "antecedent_str": "commodity=tomato + storage=ventilated + temp=high",
+      "consequent_str": "loss=high",
+      "support": 0.0592,
+      "confidence": 0.9412,
+      "lift": 2.098,
+      "provenance_note": "Notice: FP-Growth association rules show co-occurrence, not causation. Patterns mined from synthetic records partly reflect the synthetic data generator rules and must not be presented as independent real-world discoveries."
+    },
+    {
+      "antecedent_str": "commodity=tomato + storage=ventilated",
+      "consequent_str": "loss=high",
+      "support": 0.0594,
+      "confidence": 0.9238,
+      "lift": 2.0593,
+      "provenance_note": "Notice: FP-Growth association rules show co-occurrence, not causation. Patterns mined from synthetic records partly reflect the synthetic data generator rules and must not be presented as independent real-world discoveries."
+    },
+    {
+      "antecedent_str": "commodity=tomato + distance=long + temp=high",
+      "consequent_str": "loss=high",
+      "support": 0.093,
+      "confidence": 0.9082,
+      "lift": 2.0245,
+      "provenance_note": "Notice: FP-Growth association rules show co-occurrence, not causation. Patterns mined from synthetic records partly reflect the synthetic data generator rules and must not be presented as independent real-world discoveries."
+    },
+    {
+      "antecedent_str": "commodity=tomato + season=Monsoon + temp=high",
+      "consequent_str": "loss=high",
+      "support": 0.0524,
+      "confidence": 0.9066,
+      "lift": 2.0209,
+      "provenance_note": "Notice: FP-Growth association rules show co-occurrence, not causation. Patterns mined from synthetic records partly reflect the synthetic data generator rules and must not be presented as independent real-world discoveries."
+    },
+    {
+      "antecedent_str": "commodity=tomato + duration=delayed + temp=high",
+      "consequent_str": "loss=high",
+      "support": 0.0641,
+      "confidence": 0.9041,
+      "lift": 2.0154,
+      "provenance_note": "Notice: FP-Growth association rules show co-occurrence, not causation. Patterns mined from synthetic records partly reflect the synthetic data generator rules and must not be presented as independent real-world discoveries."
+    },
+    {
+      "antecedent_str": "commodity=tomato + temp=high",
+      "consequent_str": "loss=high",
+      "support": 0.1455,
+      "confidence": 0.8888,
+      "lift": 1.9813,
+      "provenance_note": "Notice: FP-Growth association rules show co-occurrence, not causation. Patterns mined from synthetic records partly reflect the synthetic data generator rules and must not be presented as independent real-world discoveries."
+    }
+  ],
+  "model_path": "C:\\Users\\DELL\\.gemini\\antigravity\\scratch\\food-loss-supply-route\\models\\fpgrowth\\fpgrowth_model",
+  "rules_parquet": "C:\\Users\\DELL\\.gemini\\antigravity\\scratch\\food-loss-supply-route\\data\\processed\\fpgrowth_rules.parquet",
+  "rules_csv": "C:\\Users\\DELL\\.gemini\\antigravity\\scratch\\food-loss-supply-route\\data\\processed\\fpgrowth_rules.csv"
+}

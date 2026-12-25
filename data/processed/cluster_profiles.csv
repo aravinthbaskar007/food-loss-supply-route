@@ -1,0 +1,7 @@
+Cluster_ID,Route_Commodity_Count,Total_Trips,Cluster_Avg_Loss_Pct,Cluster_Avg_Temp_C,Cluster_Avg_Degree_Hours,Cluster_Avg_Distance_KM,Cluster_Avg_Duration_Hours,Cluster_Avg_Overrun_Hours,Cluster_Avg_Shelf_Life_Used_Pct,Cluster_Refrigerated_Pct,Cluster_Open_Pct,Dominant_Commodity,Cluster_Loss_Tier,Cluster_Name,Is_High_Loss_Cluster
+2,124,1797,25.72,23.97,133.92,534.67,14.45,2.86,9.53,21.17,24.73,Tomato,High-Loss,C2: High-Loss (Tomato / Lower-Thermal-Stress / Short-Haul),True
+5,181,1823,23.68,24.18,172.0,609.43,16.51,3.21,12.36,17.86,25.98,Mango,High-Loss,C5: High-Loss (Mango / Thermal-Exposed / Long-Haul / Low-Reefer),True
+3,147,1677,17.78,21.55,253.3,473.37,12.83,2.54,2.97,20.38,26.69,Onion,Moderate-Loss,C3: Moderate-Loss (Onion / Thermal-Exposed / Short-Haul),False
+0,216,2243,16.77,23.12,54.43,207.12,5.55,1.02,3.55,23.37,23.0,Banana,Moderate-Loss,C0: Moderate-Loss (Banana / Lower-Thermal-Stress / Short-Haul),False
+4,115,1103,14.32,23.96,154.57,558.3,15.08,2.87,11.27,19.94,22.22,Other,Moderate-Loss,C4: Moderate-Loss (Other / Lower-Thermal-Stress / Long-Haul / Low-Reefer),False
+1,117,1357,11.68,23.38,204.73,551.51,14.96,2.94,5.42,19.5,25.1,Potato,Low-Loss,C1: Low-Loss (Potato / Thermal-Exposed / Long-Haul / Low-Reefer),False

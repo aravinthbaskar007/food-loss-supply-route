@@ -1,0 +1,4 @@
+{
+  "als_executed": false,
+  "reason": "ALS collaborative filtering was NOT executed because no real operator-action rating/outcome history file exists (expected real operator actions in data/interventions/operator_action_history.csv). Running ALS on synthetic trips without real operator feedback would fabricate action preferences."
+}

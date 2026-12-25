@@ -1,0 +1,25 @@
+{
+  "budget_selection_default": {
+    "budget_inr": 1000000.0,
+    "allocated_inr": 970000.0,
+    "remaining_inr": 30000.0,
+    "selected_count": 7,
+    "total_candidates": 900,
+    "total_selected_priority_index": 23602937.15,
+    "disclaimer": "Priority Index ranks economic exposure; it is NOT a predicted financial or food saving."
+  },
+  "monitoring_90d_counts": {
+    "Stable": 76,
+    "Improving": 41,
+    "Worsening": 33
+  },
+  "sensitivity_rows": 12,
+  "aggregates_generated": {
+    "months": 24,
+    "seasons": 4,
+    "commodities": 6,
+    "routes": 150,
+    "clusters": 6
+  },
+  "tracker_csv": "C:\\Users\\DELL\\.gemini\\antigravity\\scratch\\food-loss-supply-route\\data\\interventions\\intervention_tracker.csv"
+}

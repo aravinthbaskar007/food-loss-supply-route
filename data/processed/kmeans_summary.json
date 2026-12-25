@@ -1,0 +1,103 @@
+{
+  "chosen_k": 6,
+  "selection_reason": "Selected k=6 (local Silhouette peak=0.3928 in k=3..7, WSSSE=7236.26), sitting at the WSSSE elbow before Silhouette drops at k=7 and avoiding over-fragmentation into commodity-only micro-clusters.",
+  "chosen_silhouette": 0.3928,
+  "chosen_wssse": 7236.2646,
+  "high_loss_cluster_id": 2,
+  "risk_score_excluded_from_features": true,
+  "features_used": [
+    "Avg_Distance_KM",
+    "Avg_Temperature_C",
+    "Avg_Degrees_Outside_C",
+    "Avg_Duration_Hours",
+    "Avg_Overrun_Hours",
+    "Avg_Degree_Hours",
+    "Avg_Shelf_Life_Used_Pct",
+    "Share_Refrigerated",
+    "Share_Open",
+    "Avg_Loss_Pct",
+    "Commodity (StringIndexer + OneHotEncoder)"
+  ],
+  "k_metrics": [
+    {
+      "k": 2,
+      "wssse": 11730.7567,
+      "silhouette": 0.2853
+    },
+    {
+      "k": 3,
+      "wssse": 10052.83,
+      "silhouette": 0.3123
+    },
+    {
+      "k": 4,
+      "wssse": 9147.4171,
+      "silhouette": 0.3158
+    },
+    {
+      "k": 5,
+      "wssse": 8077.5636,
+      "silhouette": 0.3557
+    },
+    {
+      "k": 6,
+      "wssse": 7236.2646,
+      "silhouette": 0.3928
+    },
+    {
+      "k": 7,
+      "wssse": 7021.8999,
+      "silhouette": 0.3681
+    },
+    {
+      "k": 8,
+      "wssse": 6329.8289,
+      "silhouette": 0.3892
+    },
+    {
+      "k": 9,
+      "wssse": 5815.1995,
+      "silhouette": 0.4086
+    },
+    {
+      "k": 10,
+      "wssse": 5252.5858,
+      "silhouette": 0.4438
+    }
+  ],
+  "seed_stability": [
+    {
+      "seed": 42,
+      "k": 6,
+      "silhouette": 0.3928,
+      "wssse": 7236.2646
+    },
+    {
+      "seed": 7,
+      "k": 6,
+      "silhouette": 0.3923,
+      "wssse": 7244.9235
+    },
+    {
+      "seed": 101,
+      "k": 6,
+      "silhouette": 0.4073,
+      "wssse": 7235.0995
+    },
+    {
+      "seed": 202,
+      "k": 6,
+      "silhouette": 0.4021,
+      "wssse": 7266.4472
+    },
+    {
+      "seed": 999,
+      "k": 6,
+      "silhouette": 0.3638,
+      "wssse": 7685.0099
+    }
+  ],
+  "model_path": "C:\\Users\\DELL\\.gemini\\antigravity\\scratch\\food-loss-supply-route\\models\\kmeans\\kmeans_pipeline_model",
+  "route_commodity_clustered_parquet": "C:\\Users\\DELL\\.gemini\\antigravity\\scratch\\food-loss-supply-route\\data\\processed\\route_commodity_clustered.parquet",
+  "trips_clustered_parquet": "C:\\Users\\DELL\\.gemini\\antigravity\\scratch\\food-loss-supply-route\\data\\processed\\trips_clustered.parquet"
+}

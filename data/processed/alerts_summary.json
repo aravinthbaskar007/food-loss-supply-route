@@ -1,0 +1,10 @@
+{
+  "total_trips": 10000,
+  "trips_with_alerts": 9765,
+  "temp_limit_alerts": 8890,
+  "over_planned_duration_alerts": 7184,
+  "high_loss_cluster_alerts": 3620,
+  "realtime_sensor_alerts": 0,
+  "demonstration_alerts": 10000,
+  "mode_label_rule": "Real-Time only when Record_Type=Actual AND Has_Sensor_Log=True AND Sensor_Record_Type=Actual."
+}

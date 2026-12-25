@@ -1,0 +1,22 @@
+{
+  "status": "SUCCESS",
+  "total_duration_seconds": 103.52,
+  "phase_timings_seconds": {
+    "phase2_ingestion": 35.0,
+    "phase3_quality_anomalies": 15.46,
+    "phase4_features": 6.8,
+    "phase5_kmeans": 29.07,
+    "phase6_fpgrowth": 3.8,
+    "phase7_risk_confidence": 5.28,
+    "phase8_recs_alerts": 5.33,
+    "phase9_analytics": 2.77
+  },
+  "trip_count": 10000,
+  "clean_rows": 10000,
+  "quarantined_rows": 0,
+  "anomalies_flagged": 589,
+  "kmeans_chosen_k": 6,
+  "kmeans_silhouette": 0.3928,
+  "fpgrowth_high_loss_rules": 119,
+  "total_recommendations": 900
+}

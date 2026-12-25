@@ -1,0 +1,58 @@
+{
+  "risk_weights": {
+    "sT": 0.30,
+    "sD": 0.20,
+    "sK": 0.10,
+    "sC": 0.10,
+    "sH": 0.20,
+    "sS": 0.10
+  },
+  "normalization_limits": {
+    "temp_deviation_max_c": 10.0,
+    "duration_max_hours": 24.0,
+    "distance_max_km": 1000.0,
+    "history_loss_max_pct": 30.0
+  },
+  "commodity_vulnerability_sC": {
+    "tomato": 1.0,
+    "mango": 0.8,
+    "banana": 0.8,
+    "other": 0.6,
+    "onion": 0.3,
+    "potato": 0.3
+  },
+  "storage_risk_sS": {
+    "refrigerated": 0.0,
+    "insulated": 0.4,
+    "ventilated": 0.7,
+    "open": 1.0
+  },
+  "risk_bands": {
+    "low_max_exclusive": 30.0,
+    "medium_max_exclusive": 55.0,
+    "high_max_exclusive": 75.0
+  },
+  "data_confidence": {
+    "base_score": 100.0,
+    "note": "Data completeness and provenance score (0-100), NOT a statistical probability.",
+    "deductions": {
+      "missing_price_or_field": 10.0,
+      "synthetic_record": 35.0,
+      "derived_record": 15.0,
+      "no_sensor_log": 20.0,
+      "fewer_than_5_past_trips": 15.0,
+      "per_quality_flag": 5.0,
+      "anomaly_flagged": 5.0
+    },
+    "bands": {
+      "high_min": 80.0,
+      "medium_min": 50.0
+    }
+  },
+  "intervention_costs_inr": {
+    "Cold_Chain_Storage_Upgrade": 250000.0,
+    "Pre_Cooling_And_Temp_Control": 120000.0,
+    "Dispatch_And_Transit_Time_Control": 50000.0,
+    "Preventive_Sensor_Monitoring": 30000.0
+  }
+}

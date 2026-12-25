@@ -1,0 +1,14 @@
+{
+  "total_input_rows": 10000,
+  "clean_rows": 10000,
+  "quarantined_rows": 0,
+  "pass_rate_pct": 100.0,
+  "record_type_counts": {
+    "Synthetic": 10000
+  },
+  "actual_count": 0,
+  "derived_count": 0,
+  "synthetic_count": 10000,
+  "actual_to_synthetic_ratio": 0.0,
+  "quarantine_reasons": {}
+}

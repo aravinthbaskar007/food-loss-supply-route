@@ -1,0 +1,10 @@
+{
+  "trip_rows": 10000,
+  "route_commodity_rows": 900,
+  "avg_degree_hours": 155.07,
+  "avg_shelf_life_used_pct": 7.205,
+  "total_lost_kg": 14675198.69,
+  "total_lost_value_inr": 372700812.43,
+  "trip_features_parquet": "C:\\Users\\DELL\\.gemini\\antigravity\\scratch\\food-loss-supply-route\\data\\processed\\trip_features.parquet",
+  "route_commodity_parquet": "C:\\Users\\DELL\\.gemini\\antigravity\\scratch\\food-loss-supply-route\\data\\processed\\route_commodity_features.parquet"
+}

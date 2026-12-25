@@ -1,0 +1,13 @@
+Commodity_Group,Scope,Record_Count,Min_Loss_Pct,P25_Loss_Pct,Median_Loss_Pct,P75_Loss_Pct,Max_Loss_Pct,Source_Note
+tomato,Global,482,0.02,4.545,10.0,18.0,58.3,FAO FLW Database (reference range only; never measured trip loss)
+tomato,India,77,0.02,2.03,4.62,9.435,35.0,FAO FLW Database (reference range only; never measured trip loss)
+mango,Global,367,0.01,3.0,5.4,13.87,63.0,FAO FLW Database (reference range only; never measured trip loss)
+mango,India,76,0.01,1.427,4.5,9.16,32.5,FAO FLW Database (reference range only; never measured trip loss)
+banana,Global,207,0.02,3.0,7.76,17.1,50.0,FAO FLW Database (reference range only; never measured trip loss)
+banana,India,41,0.03,1.16,2.44,7.76,28.84,FAO FLW Database (reference range only; never measured trip loss)
+onion,Global,253,0.01,2.94,6.39,12.0,50.0,FAO FLW Database (reference range only; never measured trip loss)
+onion,India,55,0.01,1.33,2.7,10.855,50.0,FAO FLW Database (reference range only; never measured trip loss)
+potato,Global,777,0.003,2.81,6.0,10.1,45.3,FAO FLW Database (reference range only; never measured trip loss)
+potato,India,43,0.02,0.615,2.93,7.13,29.4,FAO FLW Database (reference range only; never measured trip loss)
+other,Global,2442,0.0,3.12,8.0,15.0,65.0,FAO FLW Database (reference range only; never measured trip loss)
+other,India,317,0.01,0.46,1.68,4.38,40.0,FAO FLW Database (reference range only; never measured trip loss)

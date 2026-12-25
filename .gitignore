@@ -1,0 +1,25 @@
+# Python virtual environment and bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Execution logs and temporary files
+logs/*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Spark / Hadoop checksum & temporary staging files
+**/_SUCCESS
+**/._*.crc
+**/.SUCCESS.crc
+_temporary/
+
+# User-uploaded private trip CSVs (keep folder structure only)
+data/raw/uploads/*.csv
+data/raw/agmarknet/*.csv
+data/raw/sensors/*.csv

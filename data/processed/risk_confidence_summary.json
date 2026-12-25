@@ -1,0 +1,24 @@
+{
+  "total_scored_trips": 10000,
+  "total_routes": 150,
+  "avg_trip_risk_score": 61.46,
+  "avg_trip_confidence_score": 57.99,
+  "trip_risk_bands": {
+    "Low": 736,
+    "High": 4709,
+    "Medium": 2241,
+    "Critical": 2314
+  },
+  "route_risk_bands": {
+    "High": 110,
+    "Medium": 37,
+    "Critical": 3
+  },
+  "trip_confidence_bands": {
+    "Low": 264,
+    "Medium": 9736
+  },
+  "confidence_note": "Data completeness and provenance score (0-100), NOT a statistical probability.",
+  "trips_scored_parquet": "C:\\Users\\DELL\\.gemini\\antigravity\\scratch\\food-loss-supply-route\\data\\processed\\trips_scored.parquet",
+  "route_profiles_parquet": "C:\\Users\\DELL\\.gemini\\antigravity\\scratch\\food-loss-supply-route\\data\\processed\\route_profiles.parquet"
+}

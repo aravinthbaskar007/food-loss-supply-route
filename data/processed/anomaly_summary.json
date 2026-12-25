@@ -1,0 +1,99 @@
+{
+  "total_rows_checked": 10000,
+  "total_anomalies_flagged": 589,
+  "rows_deleted": 0,
+  "iqr_multiplier": 1.5,
+  "zscore_threshold": 3.0,
+  "counts_by_type": {
+    "temp_spikes": 523,
+    "long_durations": 32,
+    "odd_quantities": 0,
+    "odd_losses": 37,
+    "inconsistent_sensors": 0
+  },
+  "thresholds": {
+    "Temperature_by_Commodity": {
+      "mango": {
+        "q1": 20.59,
+        "q3": 28.96,
+        "iqr": 8.37,
+        "iqr_low": 8.035,
+        "iqr_high": 41.515,
+        "mean": 23.7151,
+        "stddev": 7.0472
+      },
+      "other": {
+        "q1": 20.67,
+        "q3": 28.59,
+        "iqr": 7.92,
+        "iqr_low": 8.79,
+        "iqr_high": 40.47,
+        "mean": 24.0118,
+        "stddev": 6.4819
+      },
+      "banana": {
+        "q1": 20.49,
+        "q3": 28.7,
+        "iqr": 8.21,
+        "iqr_low": 8.175,
+        "iqr_high": 41.015,
+        "mean": 24.1426,
+        "stddev": 6.2835
+      },
+      "tomato": {
+        "q1": 20.09,
+        "q3": 28.61,
+        "iqr": 8.52,
+        "iqr_low": 7.31,
+        "iqr_high": 41.39,
+        "mean": 23.9637,
+        "stddev": 6.3762
+      },
+      "potato": {
+        "q1": 20.58,
+        "q3": 28.75,
+        "iqr": 8.17,
+        "iqr_low": 8.325,
+        "iqr_high": 41.005,
+        "mean": 23.092,
+        "stddev": 8.1915
+      },
+      "onion": {
+        "q1": 20.43,
+        "q3": 28.75,
+        "iqr": 8.32,
+        "iqr_low": 7.95,
+        "iqr_high": 41.23,
+        "mean": 21.4274,
+        "stddev": 11.0105
+      }
+    },
+    "Duration_Hours": {
+      "q1": 7.21,
+      "q3": 17.18,
+      "iqr": 9.97,
+      "iqr_low": -7.745,
+      "iqr_high": 32.135,
+      "mean": 12.6629,
+      "stddev": 6.7761
+    },
+    "Quantity_KG": {
+      "q1": 4108.0,
+      "q3": 11379.0,
+      "iqr": 7271.0,
+      "iqr_low": -6798.5,
+      "iqr_high": 22285.5,
+      "mean": 7766.0516,
+      "stddev": 4194.8925
+    },
+    "Food_Loss_Percentage": {
+      "q1": 11.16,
+      "q3": 25.84,
+      "iqr": 14.68,
+      "iqr_low": -10.86,
+      "iqr_high": 47.86,
+      "mean": 18.9182,
+      "stddev": 10.3214
+    }
+  }
+}

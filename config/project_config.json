@@ -1,0 +1,75 @@
+{
+  "project_title": "Pattern Mining and Profiling of Supply Routes by Food-Loss Profile with Spark MLlib",
+  "domain": "Agriculture and Logistics",
+  "sdg_alignment": "SDG 2: Zero Hunger",
+  "environment": {
+    "python_version_target": "3.11",
+    "java_version_target": "17",
+    "pyspark_version_target": "3.5",
+    "spark_master": "local[4]",
+    "spark_app_name": "FoodLossRouteProfiler",
+    "spark_driver_memory": "2g",
+    "spark_shuffle_partitions": 8,
+    "hadoop_version_dir": "hadoop/bin"
+  },
+  "paths": {
+    "raw_data_dir": "data/raw",
+    "uploads_dir": "data/raw/uploads",
+    "agmarknet_dir": "data/raw/agmarknet",
+    "sensors_dir": "data/raw/sensors",
+    "processed_data_dir": "data/processed",
+    "quarantine_dir": "data/quarantine",
+    "sample_data_dir": "data/sample",
+    "interventions_dir": "data/interventions",
+    "models_dir": "models",
+    "logs_dir": "logs"
+  },
+  "data": {
+    "fao_csv": "data/raw/fao_food_loss_database.csv",
+    "synthetic_trips_csv": "data/raw/synthetic_trip_records_10000.csv",
+    "synthetic_sensors_csv": "data/raw/synthetic_sensor_logs_30000.csv",
+    "upload_template_csv": "data/sample/actual_trip_upload_template.csv",
+    "synthetic_seed": 42,
+    "synthetic_trip_count": 10000,
+    "synthetic_route_count": 150,
+    "commodities": ["tomato", "mango", "banana", "onion", "potato", "other"],
+    "storage_types": ["refrigerated", "insulated", "ventilated", "open"],
+    "record_types": ["Actual", "Derived", "Synthetic"],
+    "seasons_by_month": {
+      "1": "Winter",
+      "2": "Winter",
+      "3": "Summer",
+      "4": "Summer",
+      "5": "Summer",
+      "6": "Monsoon",
+      "7": "Monsoon",
+      "8": "Monsoon",
+      "9": "Monsoon",
+      "10": "Post-monsoon",
+      "11": "Post-monsoon",
+      "12": "Post-monsoon"
+    }
+  },
+  "quality_and_anomalies": {
+    "min_valid_temp_c": -20.0,
+    "max_valid_temp_c": 60.0,
+    "max_valid_distance_km": 5000.0,
+    "max_valid_duration_hours": 240.0,
+    "unit_to_kg": {
+      "kg": 1.0,
+      "kilogram": 1.0,
+      "kilograms": 1.0,
+      "quintal": 100.0,
+      "quintals": 100.0,
+      "qtl": 100.0,
+      "ton": 1000.0,
+      "tonne": 1000.0,
+      "tonnes": 1000.0,
+      "mt": 1000.0
+    },
+    "iqr_multiplier": 1.5,
+    "zscore_threshold": 3.0,
+    "sensor_temp_diff_threshold_c": 5.0,
+    "sensor_internal_spread_threshold_c": 10.0
+  }
+}
