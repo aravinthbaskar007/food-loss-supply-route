@@ -1,6 +1,7 @@
 """SparkSession factory for local-mode PySpark execution on Windows."""
 
 import json
+import os
 from pathlib import Path
 from pyspark.sql import SparkSession
 
@@ -41,9 +42,9 @@ def create_spark_session(app_name: str | None = None) -> SparkSession:
 
     env_info = configure_windows_spark_env(root)
     resolved_name = app_name or env_cfg.get("spark_app_name", "FoodLossRouteProfiler")
-    master = env_cfg.get("spark_master", "local[*]")
-    driver_memory = env_cfg.get("spark_driver_memory", "2g")
-    shuffle_partitions = str(env_cfg.get("spark_shuffle_partitions", 8))
+    master = os.environ.get("SPARK_MASTER", env_cfg.get("spark_master", "local[*]"))
+    driver_memory = os.environ.get("SPARK_DRIVER_MEMORY", env_cfg.get("spark_driver_memory", "2g"))
+    shuffle_partitions = str(os.environ.get("SPARK_SHUFFLE_PARTITIONS", env_cfg.get("spark_shuffle_partitions", 8)))
 
     builder = (
         SparkSession.builder

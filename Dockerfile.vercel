@@ -2,7 +2,15 @@ FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1
+    PIP_NO_CACHE_DIR=1 \
+    JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
+    SPARK_MASTER=local[2] \
+    SPARK_DRIVER_MEMORY=768m \
+    SPARK_SHUFFLE_PARTITIONS=4
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends openjdk-17-jre-headless procps \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
@@ -13,12 +21,15 @@ COPY .streamlit ./.streamlit
 COPY config ./config
 COPY src ./src
 COPY dashboard ./dashboard
+COPY data/raw/fao_food_loss_database.csv ./data/raw/fao_food_loss_database.csv
+COPY data/raw/synthetic_trip_records_10000.csv ./data/raw/synthetic_trip_records_10000.csv
+COPY data/raw/synthetic_sensor_logs_30000.csv ./data/raw/synthetic_sensor_logs_30000.csv
 COPY data/processed/*.csv ./data/processed/
 COPY data/processed/*.json ./data/processed/
 COPY data/quarantine ./data/quarantine
 COPY data/sample ./data/sample
 COPY data/interventions ./data/interventions
-RUN mkdir -p data/raw/uploads data/raw/agmarknet data/raw/sensors
+RUN mkdir -p data/raw/uploads data/raw/agmarknet data/raw/sensors logs models/kmeans models/fpgrowth
 
 EXPOSE 80
 

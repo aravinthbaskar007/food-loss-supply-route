@@ -6,7 +6,9 @@ __pycache__/
 logs/
 hadoop/
 tests/
-data/raw/
+data/raw/uploads/*.csv
+data/raw/agmarknet/*.csv
+data/raw/sensors/*.csv
 **/*.parquet
 *.parquet
 models/

@@ -42,13 +42,27 @@ def configure_windows_spark_env(project_root: Path | None = None) -> dict[str, s
     java_home = os.environ.get("JAVA_HOME", "")
     java_exe = shutil.which("java")
     if not java_home and not java_exe:
+        # Auto-probe common JDK 17 installation paths on Windows or Linux containers
+        candidates = (
+            sorted(Path("C:/Program Files/Eclipse Adoptium").glob("jdk-17*"))
+            if platform.system() == "Windows"
+            else [Path("/usr/lib/jvm/java-17-openjdk-amd64"), Path("/usr/lib/jvm/java-17-openjdk-arm64"), Path("/usr/lib/jvm/default-java")]
+        )
+        for cand in candidates:
+            if cand.is_dir():
+                java_home = str(cand)
+                os.environ["JAVA_HOME"] = java_home
+                break
+
+    if not java_home and not shutil.which("java"):
         raise EnvironmentError(
             "Java 17 is not found. Install Eclipse Adoptium JDK 17 and set JAVA_HOME."
         )
 
-    # Verify Java runs cleanly
+    # Verify Java runs cleanly on both Windows and Linux
     try:
-        java_cmd = str(Path(java_home) / "bin" / "java.exe") if java_home else "java"
+        java_bin_name = "java.exe" if platform.system() == "Windows" else "java"
+        java_cmd = str(Path(java_home) / "bin" / java_bin_name) if java_home else "java"
         result = subprocess.run(
             [java_cmd, "-version"],
             capture_output=True,
