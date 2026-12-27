@@ -1,0 +1,14 @@
+.venv/
+venv/
+.git/
+__pycache__/
+*.pyc
+logs/
+hadoop/
+tests/
+data/raw/
+**/*.parquet
+*.parquet
+models/
+*.md
+render.yaml

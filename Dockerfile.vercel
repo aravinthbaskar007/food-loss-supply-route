@@ -1,0 +1,25 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --upgrade pip && pip install --no-cache-dir -r requirements.txt
+
+COPY .streamlit ./.streamlit
+COPY config ./config
+COPY src ./src
+COPY dashboard ./dashboard
+COPY data/processed/*.csv ./data/processed/
+COPY data/processed/*.json ./data/processed/
+COPY data/quarantine ./data/quarantine
+COPY data/sample ./data/sample
+COPY data/interventions ./data/interventions
+RUN mkdir -p data/raw/uploads data/raw/agmarknet data/raw/sensors
+
+EXPOSE 80
+
+CMD ["sh", "-c", "streamlit run dashboard/app.py --server.port=${PORT:-80} --server.address=0.0.0.0 --server.headless=true --server.enableCORS=false --server.enableXsrfProtection=false --browser.gatherUsageStats=false"]

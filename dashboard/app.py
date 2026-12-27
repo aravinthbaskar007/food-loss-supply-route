@@ -74,8 +74,17 @@ st.markdown(
         border: 1px solid #C8E6C9;
         border-left: 5px solid #2E7D32;
         border-radius: 10px;
-        padding: 12px 16px;
+        padding: 12px 14px;
         box-shadow: 0 1px 3px rgba(27, 67, 50, 0.08);
+    }
+    div[data-testid="stMetricValue"] {
+        font-size: 1.45rem !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+    div[data-testid="stMetricLabel"] {
+        font-size: 0.85rem !important;
+        white-space: normal !important;
     }
     </style>
     """,
