@@ -115,6 +115,72 @@ def simulate_what_if(
     }
 
 
+def simulate_what_if_three_way(
+    commodity: str,
+    existing_temp_c: float,
+    existing_duration_hours: float,
+    existing_distance_km: float,
+    existing_storage: str,
+    sim_temp_c: float,
+    sim_duration_hours: float,
+    sim_distance_km: float,
+    sim_storage: str,
+    rec_temp_c: float,
+    rec_duration_hours: float,
+    rec_distance_km: float,
+    rec_storage: str,
+    earlier_avg_loss_pct: float = 15.0,
+    sim_commodity: str | None = None,
+    rec_commodity: str | None = None,
+    historical_avg_loss_pct: float | None = None,
+    historical_lost_kg: float | None = None,
+    historical_lost_value_inr: float | None = None,
+    onion_mode: str = "cold_stored",
+) -> dict:
+    """I3 & E9: Compare Existing, User-Simulated, and Recommended conditions in plain Python."""
+    sim_cmp = simulate_what_if(
+        commodity=commodity,
+        existing_temp_c=existing_temp_c,
+        existing_duration_hours=existing_duration_hours,
+        existing_distance_km=existing_distance_km,
+        existing_storage=existing_storage,
+        sim_temp_c=sim_temp_c,
+        sim_duration_hours=sim_duration_hours,
+        sim_distance_km=sim_distance_km,
+        sim_storage=sim_storage,
+        earlier_avg_loss_pct=earlier_avg_loss_pct,
+        sim_commodity=sim_commodity,
+        historical_avg_loss_pct=historical_avg_loss_pct,
+        historical_lost_kg=historical_lost_kg,
+        historical_lost_value_inr=historical_lost_value_inr,
+        onion_mode=onion_mode,
+    )
+    rec_cmp = simulate_what_if(
+        commodity=commodity,
+        existing_temp_c=existing_temp_c,
+        existing_duration_hours=existing_duration_hours,
+        existing_distance_km=existing_distance_km,
+        existing_storage=existing_storage,
+        sim_temp_c=rec_temp_c,
+        sim_duration_hours=rec_duration_hours,
+        sim_distance_km=rec_distance_km,
+        sim_storage=rec_storage,
+        earlier_avg_loss_pct=earlier_avg_loss_pct,
+        sim_commodity=rec_commodity or commodity,
+        historical_avg_loss_pct=historical_avg_loss_pct,
+        historical_lost_kg=historical_lost_kg,
+        historical_lost_value_inr=historical_lost_value_inr,
+        onion_mode=onion_mode,
+    )
+    return {
+        **sim_cmp,
+        "recommended": rec_cmp["simulated"],
+        "rec_risk_score_difference": rec_cmp["risk_score_difference"],
+        "rec_degree_hours_difference": rec_cmp["degree_hours_difference"],
+        "rec_shelf_life_used_pct_difference": rec_cmp["shelf_life_used_pct_difference"],
+    }
+
+
 def compute_priority_and_budget_selection(
     recs_df: pd.DataFrame,
     budget_inr: float,
@@ -268,9 +334,11 @@ def run_weight_sensitivity_analysis(trips_pdf: pd.DataFrame, risk_cfg: dict) -> 
 
     for w_name, base_val in base_w.items():
         for pct_delta, label in [(-0.20, "-20%"), (0.20, "+20%")]:
-            mod_w = dict(base_w)
+            mod_w = {k: float(v) for k, v in base_w.items()}
             mod_w[w_name] = float(base_val) * (1.0 + pct_delta)
-            new_scores = 100.0 * sum(mod_w[k] * comp_map[k] for k in comp_map)
+            w_sum = sum(mod_w.values())
+            norm_w = {k: v / w_sum for k, v in mod_w.items()}
+            new_scores = 100.0 * sum(norm_w[k] * comp_map[k] for k in comp_map)
             new_bands = np.array([classify_risk_band(float(s), bands) for s in new_scores])
 
             diff = new_scores - base_scores
@@ -279,7 +347,9 @@ def run_weight_sensitivity_analysis(trips_pdf: pd.DataFrame, risk_cfg: dict) -> 
                 "Weight_Component": w_name,
                 "Base_Weight": float(base_val),
                 "Perturbation": label,
-                "Tested_Weight": round(mod_w[w_name], 4),
+                "Raw_Perturbed_Weight": round(mod_w[w_name], 4),
+                "Tested_Weight": round(norm_w[w_name], 4),
+                "Weight_Sum": round(sum(norm_w.values()), 6),
                 "Mean_Risk_Change": round(float(diff.mean()), 3),
                 "Mean_Abs_Risk_Change": round(float(np.abs(diff).mean()), 3),
                 "Max_Abs_Risk_Change": round(float(np.abs(diff).max()), 3),
@@ -350,7 +420,7 @@ def compute_90day_monitoring(trips_pdf: pd.DataFrame, tracker_df: pd.DataFrame) 
 
     def _status(row: pd.Series) -> str:
         if row["Trips_Last90"] == 0 or row["Trips_Prev90"] == 0 or pd.isna(row["Risk_Change_90d"]):
-            return "Insufficient Data"
+            return "Insufficient data"
         if row["Risk_Change_90d"] >= 5.0:
             return "Worsening"
         if row["Risk_Change_90d"] <= -5.0:
@@ -408,50 +478,97 @@ def build_dashboard_aggregates(trips_pdf: pd.DataFrame, processed_dir: Path) -> 
     }
 
 
-def get_route_intelligence(route_id: str, project_root: Path | None = None) -> dict:
+def get_route_intelligence(
+    route_id: str,
+    project_root: Path | None = None,
+    preloaded_data: dict | None = None,
+) -> dict:
     """E12: Return every saved analytical result for a single Route_ID without rerunning Spark."""
     root = project_root or get_project_root()
     processed_dir = root / "data" / "processed"
     tracker_csv = root / "data" / "interventions" / "intervention_tracker.csv"
 
-    route_profiles = pd.read_csv(processed_dir / "route_profiles.csv")
-    profile_row = route_profiles[route_profiles["Route_ID"] == route_id]
+    if preloaded_data is not None:
+        route_profiles = preloaded_data.get("route_profiles", pd.DataFrame())
+        trips_df = preloaded_data.get("trips", pd.DataFrame())
+        rc_df = preloaded_data.get("rc_clustered", pd.DataFrame())
+        recs_df = preloaded_data.get("recommendations", pd.DataFrame())
+        mon_df = preloaded_data.get("monitoring_90d", pd.DataFrame())
+        tracker_df = pd.read_csv(tracker_csv) if tracker_csv.is_file() else preloaded_data.get("tracker", pd.DataFrame(columns=INTERVENTION_COLUMNS))
+        rules_df = preloaded_data.get("fpg_rules", pd.DataFrame())
+        comm_cfg = preloaded_data.get("commodities_cfg") or load_commodities_config()
+    else:
+        route_profiles = pd.read_csv(processed_dir / "route_profiles.csv")
+        trips_df = pd.read_csv(processed_dir / "trips_scored_alerts.csv")
+        rc_df = pd.read_csv(processed_dir / "route_commodity_clustered.csv")
+        recs_df = pd.read_csv(processed_dir / "recommendations.csv")
+        mon_df = pd.read_csv(processed_dir / "route_monitoring_90d.csv")
+        tracker_df = pd.read_csv(tracker_csv) if tracker_csv.is_file() else pd.DataFrame(columns=INTERVENTION_COLUMNS)
+        rules_df = pd.read_csv(processed_dir / "fpgrowth_rules.csv")
+        comm_cfg = load_commodities_config()
+
+    profile_row = route_profiles[route_profiles["Route_ID"] == route_id] if not route_profiles.empty else pd.DataFrame()
     if profile_row.empty:
         raise ValueError(f"Route_ID '{route_id}' not found in route_profiles.csv.")
 
-    trips_csv_cache = processed_dir / "trips_scored_alerts.csv"
-    trips_df = pd.read_csv(trips_csv_cache)
-    route_trips = trips_df[trips_df["Route_ID"] == route_id].sort_values("Date", ascending=False)
+    route_trips = trips_df[trips_df["Route_ID"] == route_id].sort_values("Date", ascending=False) if not trips_df.empty else pd.DataFrame()
+    route_clusters = rc_df[rc_df["Route_ID"] == route_id] if not rc_df.empty else pd.DataFrame()
+    route_recs = recs_df[recs_df["Route_ID"] == route_id] if not recs_df.empty else pd.DataFrame()
+    route_mon = mon_df[mon_df["Route_ID"] == route_id] if not mon_df.empty else pd.DataFrame()
+    route_ints = tracker_df[tracker_df["Route_ID"] == route_id] if not tracker_df.empty else pd.DataFrame(columns=INTERVENTION_COLUMNS)
 
-    rc_df = pd.read_csv(processed_dir / "route_commodity_clustered.csv")
-    route_clusters = rc_df[rc_df["Route_ID"] == route_id]
-
-    recs_df = pd.read_csv(processed_dir / "recommendations.csv")
-    route_recs = recs_df[recs_df["Route_ID"] == route_id]
-
-    mon_df = pd.read_csv(processed_dir / "route_monitoring_90d.csv")
-    route_mon = mon_df[mon_df["Route_ID"] == route_id]
-
-    tracker_df = pd.read_csv(tracker_csv) if tracker_csv.is_file() else pd.DataFrame(columns=INTERVENTION_COLUMNS)
-    route_ints = tracker_df[tracker_df["Route_ID"] == route_id] if not tracker_df.empty else tracker_df
-
-    rules_df = pd.read_csv(processed_dir / "fpgrowth_rules.csv")
-    route_comms = [f"commodity={c}" for c in route_trips["Commodity"].dropna().unique()]
-    if route_comms:
-        pattern_mask = rules_df["antecedent_str"].apply(lambda s: any(tag in str(s) for tag in route_comms))
+    route_comms = sorted(route_trips["Commodity"].dropna().unique()) if not route_trips.empty else []
+    comm_tags = [f"commodity={c}" for c in route_comms]
+    if not rules_df.empty and comm_tags:
+        pattern_mask = rules_df["antecedent_str"].apply(lambda s: any(tag in str(s) for tag in comm_tags))
         route_patterns = rules_df[pattern_mask].head(10)
     else:
-        route_patterns = rules_df.head(5)
+        route_patterns = rules_df.head(5) if not rules_df.empty else pd.DataFrame()
+
+    # Commodity rules, alerts, anomalies, and confidence summary for this single route
+    comm_rules_rows = []
+    for c in route_comms:
+        r = comm_cfg["commodities"].get(c, comm_cfg["commodities"]["other"])
+        comm_rules_rows.append({
+            "Commodity": c,
+            "Safe_Temp_C": f"{r['tmin_c']} to {r['tmax_c']} C",
+            "Chilling_Limit_C": r["chilling_limit_c"],
+            "Preferred_Storage": r["preferred_storage"],
+            "Q10": r["q10"],
+            "Ref_Shelf_Life_Hrs": r["ref_shelf_life_hours"],
+            "Is_Placeholder": r["is_placeholder"],
+        })
+
+    route_alerts = route_trips[route_trips["Alert_Count"] > 0] if (not route_trips.empty and "Alert_Count" in route_trips.columns) else pd.DataFrame()
+    route_anomalies = route_trips[route_trips["Is_Anomaly"] == True] if (not route_trips.empty and "Is_Anomaly" in route_trips.columns) else pd.DataFrame()
+    conf_ded = (
+        route_trips["Confidence_Deductions"].value_counts().reset_index().rename(columns={"index": "Deduction", "Confidence_Deductions": "Deduction_Detail", "count": "Trips"})
+        if not route_trips.empty and "Confidence_Deductions" in route_trips.columns
+        else pd.DataFrame()
+    )
+    if not conf_ded.empty and "Deduction_Detail" in conf_ded.columns and "Trips" not in conf_ded.columns:
+        conf_ded.columns = ["Confidence_Deductions", "Trips"]
+
+    chilling_incomplete_cnt = (
+        int(route_trips["Shelf_Life_Estimate_Incomplete"].sum())
+        if not route_trips.empty and "Shelf_Life_Estimate_Incomplete" in route_trips.columns
+        else (int(route_trips["Is_Chilling_Violation"].sum()) if not route_trips.empty and "Is_Chilling_Violation" in route_trips.columns else 0)
+    )
 
     return {
         "route_id": route_id,
         "profile": profile_row.iloc[0].to_dict(),
-        "monitoring_90d": route_mon.iloc[0].to_dict() if not route_mon.empty else {},
+        "monitoring_90d": route_mon.iloc[0].to_dict() if not route_mon.empty else {"Monitoring_Status": "Insufficient data"},
         "clusters": route_clusters,
         "trips": route_trips,
         "recommendations": route_recs,
         "patterns": route_patterns,
         "interventions": route_ints,
+        "commodity_profiles": pd.DataFrame(comm_rules_rows),
+        "alerts_trips": route_alerts,
+        "anomalies_trips": route_anomalies,
+        "confidence_deductions": conf_ded,
+        "chilling_incomplete_count": chilling_incomplete_cnt,
     }
 
 

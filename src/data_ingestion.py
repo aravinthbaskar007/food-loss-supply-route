@@ -126,7 +126,7 @@ def validate_uploaded_trips_csv(csv_path: Path) -> tuple[bool, list[str]]:
 
 def load_agmarknet_prices(spark: SparkSession, agmarknet_dir: Path) -> DataFrame:
     """Load any Agmarknet/OGD mandi price CSVs from data/raw/agmarknet/."""
-    csv_files = sorted(agmarknet_dir.glob("*.csv")) if agmarknet_dir.is_dir() else []
+    csv_files = [p for p in sorted(agmarknet_dir.glob("*.csv")) if not p.name.startswith("_tmp_")] if agmarknet_dir.is_dir() else []
     if not csv_files:
         logger.info("No Agmarknet CSV files found in %s; returning empty Agmarknet table.", agmarknet_dir)
         return spark.createDataFrame([], schema=AGMARKNET_SCHEMA)
@@ -153,8 +153,8 @@ def load_agmarknet_prices(spark: SparkSession, agmarknet_dir: Path) -> DataFrame
             "Market": pdf[mkt_col].astype(str).str.strip(),
             "Date": pd.to_datetime(pdf[date_col], errors="coerce").dt.date,
             "Modal_Price": pd.to_numeric(pdf[price_col], errors="coerce"),
-            "Price_Unit": pdf[unit_col].astype(str) if unit_col else "Rs/Quintal",
-            "Price_Source": pdf[src_col].astype(str) if src_col else f"Agmarknet:{path.name}",
+            "Price_Unit": pdf[unit_col].fillna("Rs/Quintal").astype(str) if unit_col else "Rs/Quintal",
+            "Price_Source": pdf[src_col].fillna(f"Agmarknet:{path.name}").astype(str) if src_col else f"Agmarknet:{path.name}",
         }).dropna(subset=["Commodity", "Market", "Date", "Modal_Price"])
         frames.append(norm)
 

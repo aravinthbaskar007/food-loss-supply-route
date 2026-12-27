@@ -10,5 +10,20 @@
   "derived_count": 0,
   "synthetic_count": 10000,
   "actual_to_synthetic_ratio": 0.0,
-  "quarantine_reasons": {}
+  "quarantine_reasons": {},
+  "rule_counts": {
+    "missing_required_value": 0,
+    "duplicate_trip_id": 0,
+    "impossible_temperature": 0,
+    "invalid_or_negative_distance": 0,
+    "invalid_duration_hours": 0,
+    "invalid_planned_duration": 0,
+    "wrong_quantity_unit": 0,
+    "invalid_quantity": 0,
+    "invalid_loss_percentage": 0,
+    "unsupported_commodity": 0,
+    "unsupported_storage_type": 0,
+    "invalid_season": 0,
+    "invalid_record_type": 0
+  }
 }

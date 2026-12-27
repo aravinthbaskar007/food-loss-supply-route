@@ -1,8 +1,8 @@
 {
   "chosen_k": 6,
-  "selection_reason": "Selected k=6 (local Silhouette peak=0.3928 in k=3..7, WSSSE=7236.26), sitting at the WSSSE elbow before Silhouette drops at k=7 and avoiding over-fragmentation into commodity-only micro-clusters.",
+  "selection_reason": "Selected k=6 (local Silhouette peak=0.3928 in k=3..7, WSSSE=7236.22), sitting at the WSSSE elbow before Silhouette drops at k=7 and avoiding over-fragmentation into commodity-only micro-clusters.",
   "chosen_silhouette": 0.3928,
-  "chosen_wssse": 7236.2646,
+  "chosen_wssse": 7236.2174,
   "high_loss_cluster_id": 2,
   "risk_score_excluded_from_features": true,
   "features_used": [
@@ -21,47 +21,47 @@
   "k_metrics": [
     {
       "k": 2,
-      "wssse": 11730.7567,
+      "wssse": 11730.7213,
       "silhouette": 0.2853
     },
     {
       "k": 3,
-      "wssse": 10052.83,
+      "wssse": 10052.7548,
       "silhouette": 0.3123
     },
     {
       "k": 4,
-      "wssse": 9147.4171,
+      "wssse": 9147.3592,
       "silhouette": 0.3158
     },
     {
       "k": 5,
-      "wssse": 8077.5636,
+      "wssse": 8077.5005,
       "silhouette": 0.3557
     },
     {
       "k": 6,
-      "wssse": 7236.2646,
+      "wssse": 7236.2174,
       "silhouette": 0.3928
     },
     {
       "k": 7,
-      "wssse": 7021.8999,
+      "wssse": 7021.8439,
       "silhouette": 0.3681
     },
     {
       "k": 8,
-      "wssse": 6329.8289,
-      "silhouette": 0.3892
+      "wssse": 6329.7189,
+      "silhouette": 0.3893
     },
     {
       "k": 9,
-      "wssse": 5815.1995,
+      "wssse": 5815.1096,
       "silhouette": 0.4086
     },
     {
       "k": 10,
-      "wssse": 5252.5858,
+      "wssse": 5252.5186,
       "silhouette": 0.4438
     }
   ],
@@ -70,31 +70,31 @@
       "seed": 42,
       "k": 6,
       "silhouette": 0.3928,
-      "wssse": 7236.2646
+      "wssse": 7236.2174
     },
     {
       "seed": 7,
       "k": 6,
       "silhouette": 0.3923,
-      "wssse": 7244.9235
+      "wssse": 7244.9159
     },
     {
       "seed": 101,
       "k": 6,
       "silhouette": 0.4073,
-      "wssse": 7235.0995
+      "wssse": 7235.05
     },
     {
       "seed": 202,
       "k": 6,
       "silhouette": 0.4021,
-      "wssse": 7266.4472
+      "wssse": 7266.4328
     },
     {
       "seed": 999,
       "k": 6,
       "silhouette": 0.3638,
-      "wssse": 7685.0099
+      "wssse": 7684.9766
     }
   ],
   "model_path": "C:\\Users\\DELL\\.gemini\\antigravity\\scratch\\food-loss-supply-route\\models\\kmeans\\kmeans_pipeline_model",

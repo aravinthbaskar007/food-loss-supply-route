@@ -82,6 +82,12 @@ def test_quality_gate_and_anomalies_unit() -> None:
             assert q_sum["clean_rows"] == 19, f"Expected 19 clean rows, got {q_sum['clean_rows']}"
             assert q_sum["quarantined_rows"] == 6, f"Expected 6 quarantined rows, got {q_sum['quarantined_rows']}"
             assert q_sum["actual_count"] == 18 and q_sum["synthetic_count"] == 1
+            assert q_sum["rule_counts"]["duplicate_trip_id"] == 1
+            assert q_sum["rule_counts"]["impossible_temperature"] == 1
+            assert q_sum["rule_counts"]["invalid_or_negative_distance"] == 1
+            assert q_sum["rule_counts"]["wrong_quantity_unit"] == 1
+            assert q_sum["rule_counts"]["invalid_quantity"] == 1
+            assert q_sum["rule_counts"]["missing_required_value"] == 1
 
             q_reasons = {r["Trip_ID"]: r["Quarantine_Reason"] for r in q_df.collect()}
             assert "duplicate_trip_id" in q_reasons["OK_01"]

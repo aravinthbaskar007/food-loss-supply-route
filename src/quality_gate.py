@@ -178,10 +178,31 @@ def apply_quality_gate(df: DataFrame, cfg: dict) -> tuple[DataFrame, DataFrame, 
         round(actual_count / synthetic_count, 4) if synthetic_count > 0 else (1.0 if actual_count > 0 else 0.0)
     )
 
+    all_rules = [
+        "missing_required_value",
+        "duplicate_trip_id",
+        "impossible_temperature",
+        "invalid_or_negative_distance",
+        "invalid_duration_hours",
+        "invalid_planned_duration",
+        "wrong_quantity_unit",
+        "invalid_quantity",
+        "invalid_loss_percentage",
+        "unsupported_commodity",
+        "unsupported_storage_type",
+        "invalid_season",
+        "invalid_record_type",
+    ]
+    rule_counts = {rule: 0 for rule in all_rules}
     reason_breakdown = {}
     if quarantined_count > 0:
         for r in quarantined_df.groupBy("Quarantine_Reason").count().collect():
-            reason_breakdown[r["Quarantine_Reason"]] = int(r["count"])
+            reason_str = str(r["Quarantine_Reason"])
+            cnt = int(r["count"])
+            reason_breakdown[reason_str] = cnt
+            for rule in all_rules:
+                if rule in reason_str:
+                    rule_counts[rule] += cnt
 
     summary = {
         "total_input_rows": int(total_input),
@@ -194,6 +215,7 @@ def apply_quality_gate(df: DataFrame, cfg: dict) -> tuple[DataFrame, DataFrame, 
         "synthetic_count": synthetic_count,
         "actual_to_synthetic_ratio": actual_to_synth_ratio,
         "quarantine_reasons": reason_breakdown,
+        "rule_counts": rule_counts,
     }
     logger.info("Quality Gate Summary: %s", summary)
     return clean_df, quarantined_df, summary

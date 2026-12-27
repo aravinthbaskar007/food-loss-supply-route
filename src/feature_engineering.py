@@ -57,7 +57,8 @@ def compute_single_trip_thermal_metrics(
     deg_outside = max(0.0, float(temp_c) - tmax, tmin - float(temp_c))
     degree_hours = deg_outside * float(duration_hours)
 
-    if float(temp_c) > chilling:
+    is_chilling_risk = float(temp_c) < chilling
+    if float(temp_c) >= chilling:
         shelf_life_used_fraction = (float(duration_hours) * (q10 ** ((float(temp_c) - tref) / 10.0))) / ref_hours
         chilling_hours = 0.0
     else:
@@ -68,11 +69,22 @@ def compute_single_trip_thermal_metrics(
         "tmin_c": tmin,
         "tmax_c": tmax,
         "chilling_limit_c": chilling,
+        "q10": q10,
+        "tref_c": tref,
+        "ref_shelf_life_hours": ref_hours,
         "degrees_outside_range": round(deg_outside, 4),
         "degree_hours": round(degree_hours, 4),
         "shelf_life_used_fraction": round(shelf_life_used_fraction, 6),
         "shelf_life_used_pct": round(shelf_life_used_fraction * 100.0, 4),
         "chilling_exposure_hours": round(chilling_hours, 4),
+        "is_chilling_risk": is_chilling_risk,
+        "shelf_life_estimate_incomplete": is_chilling_risk,
+        "shelf_life_status": (
+            "Estimate incomplete (chilling risk: T < chilling limit)"
+            if is_chilling_risk
+            else ("Complete (Q10/ref hours are placeholders)" if rule.get("is_placeholder", True) else "Complete")
+        ),
+        "is_placeholder": bool(rule.get("is_placeholder", True)),
     }
 
 
@@ -128,7 +140,7 @@ def compute_trip_features(
     trip_degree_hours = deg_outside_trip * F.col("Duration_Hours")
 
     trip_shelf_used_frac = F.when(
-        F.col("Temperature") > F.col("Chilling_Limit_C"),
+        F.col("Temperature") >= F.col("Chilling_Limit_C"),
         (
             F.col("Duration_Hours")
             * F.pow(F.col("Q10_Factor"), (F.col("Temperature") - F.col("Tref_C")) / F.lit(10.0))
@@ -136,7 +148,7 @@ def compute_trip_features(
     ).otherwise(F.lit(0.0))
 
     trip_chilling_hours = F.when(
-        F.col("Temperature") <= F.col("Chilling_Limit_C"),
+        F.col("Temperature") < F.col("Chilling_Limit_C"),
         F.col("Duration_Hours"),
     ).otherwise(F.lit(0.0))
 
@@ -168,7 +180,7 @@ def compute_trip_features(
             .withColumn(
                 "_seg_shelf_frac",
                 F.when(
-                    F.col("Temperature_C") > F.col("Chilling_Limit_C"),
+                    F.col("Temperature_C") >= F.col("Chilling_Limit_C"),
                     (
                         F.col("_seg_hours")
                         * F.pow(F.col("Q10_Factor"), (F.col("Temperature_C") - F.col("Tref_C")) / F.lit(10.0))
@@ -177,7 +189,7 @@ def compute_trip_features(
             )
             .withColumn(
                 "_seg_chill_hours",
-                F.when(F.col("Temperature_C") <= F.col("Chilling_Limit_C"), F.col("_seg_hours")).otherwise(F.lit(0.0)),
+                F.when(F.col("Temperature_C") < F.col("Chilling_Limit_C"), F.col("_seg_hours")).otherwise(F.lit(0.0)),
             )
         )
         sensor_agg = seg.groupBy("Trip_ID").agg(
@@ -190,6 +202,9 @@ def compute_trip_features(
         final_deg_hours = F.when(has_seg, F.col("_s_deg_hours")).otherwise(trip_degree_hours)
         final_shelf_frac = F.when(has_seg, F.col("_s_shelf_frac")).otherwise(trip_shelf_used_frac)
         final_chill_hours = F.when(has_seg, F.col("_s_chill_hours")).otherwise(trip_chilling_hours)
+        is_chilling_viol = F.when(has_seg, F.col("_s_chill_hours") > F.lit(0.0)).otherwise(
+            F.col("Temperature") < F.col("Chilling_Limit_C")
+        )
         method_col = F.when(has_seg, F.lit("Sensor_Segments")).otherwise(F.lit("Trip_Summary_Fallback"))
     else:
         work = (
@@ -201,6 +216,7 @@ def compute_trip_features(
         final_deg_hours = trip_degree_hours
         final_shelf_frac = trip_shelf_used_frac
         final_chill_hours = trip_chilling_hours
+        is_chilling_viol = F.col("Temperature") < F.col("Chilling_Limit_C")
         method_col = F.lit("Trip_Summary_Fallback")
 
     # Non-leaky earlier trip loss history on the same (Route_ID, Commodity) strictly preceding current trip
@@ -228,7 +244,13 @@ def compute_trip_features(
         .withColumn("Overrun_Ratio", F.round(F.col("Duration_Hours") / F.col("Planned_Duration_Hours"), 4))
         .withColumn("Is_Over_Planned_Duration", F.col("Duration_Hours") > F.col("Planned_Duration_Hours"))
         .withColumn("Temp_Exceeds_Limit", (F.col("Temperature") > F.col("Tmax_C")) | (F.col("Temperature") < F.col("Tmin_C")))
-        .withColumn("Is_Chilling_Violation", F.col("Temperature") < F.col("Chilling_Limit_C"))
+        .withColumn("Is_Chilling_Violation", is_chilling_viol)
+        .withColumn("Shelf_Life_Estimate_Incomplete", is_chilling_viol)
+        .withColumn(
+            "Shelf_Life_Status",
+            F.when(is_chilling_viol, F.lit("Estimate incomplete (chilling risk)"))
+            .otherwise(F.lit("Complete (Placeholder constants)")),
+        )
         .withColumn("Lost_KG", F.round(lost_kg, 3))
         .withColumn("Load_Value_INR", F.round(load_value_inr, 2))
         .withColumn("Lost_Value_INR", F.round(lost_value_inr, 2))

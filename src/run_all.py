@@ -2,7 +2,13 @@
 
 import argparse
 import json
+import sys
 import time
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.analytics_and_simulation import run_phase9
 from src.data_ingestion import run_phase2_ingestion

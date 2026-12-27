@@ -34,11 +34,20 @@ def test_thermal_formulas_and_commodity_rules() -> None:
     expected_frac = (10.0 * (2.0 ** ((25.0 - 13.5) / 10.0))) / 336.0
     assert abs(m["shelf_life_used_fraction"] - expected_frac) < 1e-5
 
-    # Below chilling limit (banana chilling=13.0, T=10.0, 5 h): deg_out=3 -> 15 degree-hours, thermal Q10 aging=0
+    # Below chilling limit (banana chilling=13.0, T=10.0, 5 h): deg_out=3 -> 15 degree-hours, incomplete estimate
     m_chill = compute_single_trip_thermal_metrics(10.0, 5.0, "banana", comm_cfg)
     assert abs(m_chill["degree_hours"] - 15.0) < 1e-6
     assert m_chill["shelf_life_used_fraction"] == 0.0
     assert m_chill["chilling_exposure_hours"] == 5.0
+    assert m_chill["is_chilling_risk"] is True
+    assert m_chill["shelf_life_estimate_incomplete"] is True
+
+    # Exact chilling boundary (banana chilling=13.0, T=13.0, 5 h): at or above limit -> complete, not chilling risk
+    m_at_chill = compute_single_trip_thermal_metrics(13.0, 5.0, "banana", comm_cfg)
+    assert m_at_chill["is_chilling_risk"] is False
+    assert m_at_chill["shelf_life_estimate_incomplete"] is False
+    assert m_at_chill["shelf_life_used_fraction"] > 0.0
+    assert m_at_chill["chilling_exposure_hours"] == 0.0
 
     # Separate ambient onion rule vs cold-stored onion rule
     m_onion_cold = compute_single_trip_thermal_metrics(1.0, 10.0, "onion", comm_cfg)

@@ -1,37 +1,37 @@
 {
-  "weight_sensitivity_max_mean_change": 4.603,
-  "weight_sensitivity_max_band_shift_pct": 21.78,
+  "weight_sensitivity_max_mean_change": 1.801,
+  "weight_sensitivity_max_band_shift_pct": 8.78,
   "kmeans_chosen_k": 6,
   "kmeans_seed_stability": [
     {
       "seed": 42,
       "k": 6,
       "silhouette": 0.3928,
-      "wssse": 7236.2646
+      "wssse": 7236.2174
     },
     {
       "seed": 7,
       "k": 6,
       "silhouette": 0.3923,
-      "wssse": 7244.9235
+      "wssse": 7244.9159
     },
     {
       "seed": 101,
       "k": 6,
       "silhouette": 0.4073,
-      "wssse": 7235.0995
+      "wssse": 7235.05
     },
     {
       "seed": 202,
       "k": 6,
       "silhouette": 0.4021,
-      "wssse": 7266.4472
+      "wssse": 7266.4328
     },
     {
       "seed": 999,
       "k": 6,
       "silhouette": 0.3638,
-      "wssse": 7685.0099
+      "wssse": 7684.9766
     }
   ],
   "fpgrowth_rules_count": 119,

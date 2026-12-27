@@ -44,10 +44,10 @@ def test_alert_mode_labeling() -> None:
             alerts_df, _ = generate_alerts(df)
             res = {r["Trip_ID"]: r for r in alerts_df.collect()}
 
-            assert res["T_REAL"]["Alert_Mode"] == "Real-Time (Actual Sensor)"
+            assert res["T_REAL"]["Alert_Mode"] == "Real-Time (Actual Live Sensor)"
             assert res["T_REAL"]["Alert_Severity"] == "High"
-            assert res["T_SYNTH"]["Alert_Mode"] == "Demonstration (Synthetic/Historical)"
-            assert res["T_NOSENS"]["Alert_Mode"] == "Demonstration (Synthetic/Historical)"
+            assert res["T_SYNTH"]["Alert_Mode"] == "Demonstration monitoring (Synthetic/Historical)"
+            assert res["T_NOSENS"]["Alert_Mode"] == "Demonstration monitoring (Synthetic/Historical)"
     finally:
         spark.stop()
 

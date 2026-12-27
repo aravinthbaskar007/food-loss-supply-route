@@ -45,6 +45,7 @@ def run_phase4() -> dict:
             F.count("*").alias("trip_rows"),
             F.round(F.avg("Degree_Hours"), 2).alias("avg_degree_hours"),
             F.round(F.avg("Shelf_Life_Used_Pct"), 3).alias("avg_shelf_life_used_pct"),
+            F.sum(F.when(F.col("Shelf_Life_Estimate_Incomplete"), 1).otherwise(0)).alias("chilling_incomplete_trips"),
             F.round(F.sum("Lost_KG"), 2).alias("total_lost_kg"),
             F.round(F.sum("Lost_Value_INR"), 2).alias("total_lost_value_inr"),
         ).collect()[0]
@@ -54,6 +55,7 @@ def run_phase4() -> dict:
             "route_commodity_rows": int(route_comm_df.count()),
             "avg_degree_hours": float(agg_row["avg_degree_hours"] or 0.0),
             "avg_shelf_life_used_pct": float(agg_row["avg_shelf_life_used_pct"] or 0.0),
+            "chilling_incomplete_trips": int(agg_row["chilling_incomplete_trips"] or 0),
             "total_lost_kg": float(agg_row["total_lost_kg"] or 0.0),
             "total_lost_value_inr": float(agg_row["total_lost_value_inr"] or 0.0),
             "trip_features_parquet": str(trip_feat_out),

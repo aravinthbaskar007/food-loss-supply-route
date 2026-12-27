@@ -84,7 +84,7 @@ def test_formula_and_domain_invariants() -> None:
     rules = data["fpg_rules"]
     als = data["als_status"]
 
-    assert (trips["Alert_Mode"] == "Demonstration (Synthetic/Historical)").all()
+    assert (trips["Alert_Mode"] == "Demonstration monitoring (Synthetic/Historical)").all()
     assert (rules["consequent_str"] == "loss=high").all()
     assert (rules["lift"] > 1.0).all()
     assert als["als_executed"] is False

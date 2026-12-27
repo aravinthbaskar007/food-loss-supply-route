@@ -39,8 +39,8 @@ def generate_alerts(scored_trips_df: DataFrame) -> tuple[DataFrame, dict]:
         & F.col("Has_Sensor_Log")
         & (F.col("Sensor_Record_Type") == "Actual")
     )
-    alert_mode = F.when(is_real_time, F.lit("Real-Time (Actual Sensor)")).otherwise(
-        F.lit("Demonstration (Synthetic/Historical)")
+    alert_mode = F.when(is_real_time, F.lit("Real-Time (Actual Live Sensor)")).otherwise(
+        F.lit("Demonstration monitoring (Synthetic/Historical)")
     )
 
     alert_count = F.size(alert_types)
@@ -68,8 +68,8 @@ def generate_alerts(scored_trips_df: DataFrame) -> tuple[DataFrame, dict]:
         F.sum(F.when(F.col("Alert_Temp_Limit"), 1).otherwise(0)).alias("temp_alerts"),
         F.sum(F.when(F.col("Alert_Over_Duration"), 1).otherwise(0)).alias("duration_alerts"),
         F.sum(F.when(F.col("Alert_High_Loss_Cluster"), 1).otherwise(0)).alias("cluster_alerts"),
-        F.sum(F.when(F.col("Alert_Mode") == "Real-Time (Actual Sensor)", 1).otherwise(0)).alias("realtime_count"),
-        F.sum(F.when(F.col("Alert_Mode") != "Real-Time (Actual Sensor)", 1).otherwise(0)).alias("demo_count"),
+        F.sum(F.when(F.col("Alert_Mode") == "Real-Time (Actual Live Sensor)", 1).otherwise(0)).alias("realtime_count"),
+        F.sum(F.when(F.col("Alert_Mode") != "Real-Time (Actual Live Sensor)", 1).otherwise(0)).alias("demo_count"),
     ).collect()[0]
 
     summary = {
@@ -262,6 +262,16 @@ def generate_route_recommendations(
             "Actual" if int(row["Actual_Trip_Count"]) > 0 and int(row["Synthetic_Trip_Count"]) == 0
             else ("Mixed" if int(row["Actual_Trip_Count"]) > 0 else "Synthetic")
         )
+        explanation_text = " ".join(reason_parts)
+        intervention_action = (
+            f"{intervention_type.replace('_', ' ')}: target {rec_storage} storage at ~{rec_temp:.1f} C "
+            f"and {rec_dur:.1f} h transit."
+        )
+        historical_evidence = (
+            f"{int(row['Trip_Count'])} {rec_type_label.lower()} trips on {route_id} ({commodity}); "
+            f"historical avg loss {avg_loss:.2f}%, total lost {float(row['Total_Lost_KG']):,.1f} kg, "
+            f"estimated economic loss Rs. {float(row['Total_Lost_Value_INR']):,.0f}."
+        )
 
         rec_rows.append({
             "Route_ID": route_id,
@@ -277,11 +287,14 @@ def generate_route_recommendations(
             "Recommended_Temp_C": rec_temp,
             "Recommended_Duration_Hours": round(rec_dur, 2),
             "Intervention_Type": intervention_type,
+            "Intervention": intervention_action,
             "Problem": problem,
             "Features": features_str,
             "Pattern": pattern_str,
-            "Reason": " ".join(reason_parts),
+            "Reason": explanation_text,
+            "Explanation": explanation_text,
             "Expected_Improvement": expected_imp,
+            "Historical_Evidence": historical_evidence,
             "Current_Risk_Score": cur_risk,
             "Recommended_Risk_Score": rec_risk,
             "Risk_Reduction_Points": risk_delta,

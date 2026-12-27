@@ -1,15 +1,15 @@
 {
   "status": "SUCCESS",
-  "total_duration_seconds": 103.52,
+  "total_duration_seconds": 298.39,
   "phase_timings_seconds": {
-    "phase2_ingestion": 35.0,
-    "phase3_quality_anomalies": 15.46,
-    "phase4_features": 6.8,
-    "phase5_kmeans": 29.07,
-    "phase6_fpgrowth": 3.8,
-    "phase7_risk_confidence": 5.28,
-    "phase8_recs_alerts": 5.33,
-    "phase9_analytics": 2.77
+    "phase2_ingestion": 109.66,
+    "phase3_quality_anomalies": 53.44,
+    "phase4_features": 23.86,
+    "phase5_kmeans": 82.07,
+    "phase6_fpgrowth": 5.84,
+    "phase7_risk_confidence": 12.94,
+    "phase8_recs_alerts": 6.97,
+    "phase9_analytics": 3.61
   },
   "trip_count": 10000,
   "clean_rows": 10000,
